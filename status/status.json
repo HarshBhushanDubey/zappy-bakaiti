@@ -1,0 +1,579 @@
+{
+ "updated": "2026-12-26T19:53:40Z",
+ "mac_running_job": false,
+ "current": {
+  "start": "2026-12-26T07:09:00Z",
+  "state": "done",
+  "theme": null,
+  "style": null,
+  "progress": 100,
+  "elapsed_min": 105,
+  "eta": null,
+  "pause": null,
+  "errors": [],
+  "uploads": 10,
+  "stages": [
+   {
+    "id": "topic",
+    "label": "Trending topic picked",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "script",
+    "label": "Scripts written (English + Hindi)",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "item1",
+    "label": "Story 1 animated",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "item2",
+    "label": "Story 2 animated",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "item3",
+    "label": "Story 3 animated",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "item4",
+    "label": "Story 4 animated",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "extras",
+    "label": "Long video intro + outro",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "thumbs",
+    "label": "Thumbnails made",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "en",
+    "label": "English videos finished",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "hi",
+    "label": "Hindi videos finished",
+    "state": "waiting",
+    "at": null,
+    "minutes": null
+   },
+   {
+    "id": "upload",
+    "label": "Uploaded to YouTube",
+    "state": "done",
+    "at": "2026-12-26T08:53:59Z",
+    "minutes": 105
+   }
+  ],
+  "ended": "2026-12-26T08:53:59Z"
+ },
+ "avg_run_min": 73,
+ "schedule": "Every day at 08:00 (if the Mac was off then: when you next log in, a pop-up asks to start)",
+ "today_choice": {
+  "date": "2026-12-26",
+  "choice": "now",
+  "at": null,
+  "finished": "14:23",
+  "exit_code": 0
+ },
+ "episodes": [
+  {
+   "folder": "2026-12-17_episode_what-if-a-tiger-lived-in-your-city-6-wild-animal-w",
+   "date": "2026-12-17",
+   "topic": "what would happen if... animal edition (e.g. what if a tiger lived in the city)",
+   "videos": [
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Long video",
+     "title": "What If a Tiger Lived in Your City? 6 Wild Animal What-Ifs",
+     "duration": 134.0,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 1",
+     "title": "What If a Tiger Moved Into Your City Tonight?",
+     "duration": 20.5,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 2",
+     "title": "What If an Elephant Became Your Roommate?",
+     "duration": 19.0,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 3",
+     "title": "Cheetah vs Car on a Highway: Who Really Wins?",
+     "duration": 18.7,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 4",
+     "title": "What If Every Bee Vanished Tonight?",
+     "duration": 21.7,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 5",
+     "title": "Why an Octopus Might Escape Your Fish Tank Overnight",
+     "duration": 19.5,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 6",
+     "title": "What If a Polar Bear Lived in the Desert?",
+     "duration": 21.1,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Long video",
+     "title": "Agar Tiger Shehar Mein Rahe Toh? 6 Wild Animal What-Ifs",
+     "duration": 141.0,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 1",
+     "title": "Agar Aaj Raat Tiger Aapke Shehar Aa Jaye Toh?",
+     "duration": 19.3,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 2",
+     "title": "Agar Haathi Aapka Roommate Ban Jaye Toh?",
+     "duration": 19.3,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 3",
+     "title": "Highway Par Cheetah vs Car: Asli Winner Kaun?",
+     "duration": 20.2,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 4",
+     "title": "Agar Aaj Raat Saari Madhumakkhiyan Gayab Ho Jayein?",
+     "duration": 20.1,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 5",
+     "title": "Octopus Raaton-Raat Fish Tank Se Kaise Bhaag Jata Hai?",
+     "duration": 21.0,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 6",
+     "title": "Agar Polar Bear Desert Mein Rahe Toh Kya Hoga?",
+     "duration": 20.6,
+     "url": null,
+     "publish_at": null,
+     "status": "made"
+    }
+   ],
+   "made_at": "2026-12-22T22:07:18Z"
+  },
+  {
+   "folder": "2026-12-22_episode_4-things-your-body-does-with-no-water-in-a-desert",
+   "date": "2026-12-22",
+   "topic": "What really happens INSIDE your body if you're stranded in a desert with no water, hour by hour (3D-style inside-the-body journey)",
+   "videos": [
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Long video",
+     "title": "What Really Happens Inside Your Body With NO Water in a Desert?",
+     "duration": 165.2,
+     "url": "https://www.youtube.com/watch?v=pByAMay_V1o",
+     "publish_at": "2026-12-23T14:00:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 1",
+     "title": "What Happens If You Stop Sweating in a Desert? (3D Animation) #shorts",
+     "duration": 38.4,
+     "url": "https://youtube.com/shorts/dYDcO9xEPWI",
+     "publish_at": "2026-12-23T01:00:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 2",
+     "title": "What Do Your Kidneys Do With NO Water? (3D Animation) #shorts",
+     "duration": 41.5,
+     "url": "https://youtube.com/shorts/CtY44bwyug0",
+     "publish_at": "2026-12-23T07:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 3",
+     "title": "Can Your Blood REALLY Turn Thick Like Syrup? (3D Animation) #shorts",
+     "duration": 38.1,
+     "url": "https://youtube.com/shorts/p2kQDbN0TIQ",
+     "publish_at": "2026-12-23T11:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 4",
+     "title": "Can Your Brain REALLY Shrink Without Water? (3D Animation) #shorts",
+     "duration": 40.2,
+     "url": "https://youtube.com/shorts/waNjLWcUi0Y",
+     "publish_at": "2026-12-23T16:00:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Long video",
+     "title": "रेगिस्तान में पानी न हो तो शरीर क्या करता है? | Body Facts",
+     "duration": 250.7,
+     "url": "https://www.youtube.com/watch?v=XnuhWXeihqU",
+     "publish_at": "2026-12-23T12:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 1",
+     "title": "रेगिस्तान में पसीना रुक जाए तो क्या होगा? 😱 #shorts #factsinhindi",
+     "duration": 56.9,
+     "url": "https://youtube.com/shorts/H9FpU6vi9hM",
+     "publish_at": "2026-12-23T02:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 2",
+     "title": "किडनी रोज़ 180 लीटर छानती है, पानी न हो तो? #shorts #factsinhindi",
+     "duration": 61.2,
+     "url": "https://youtube.com/shorts/aXo8mqHthLw",
+     "publish_at": "2026-12-23T07:00:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 3",
+     "title": "पानी न मिले तो खून गाढ़ा क्यों हो जाता है? 🤯 #shorts #factsinhindi",
+     "duration": 60.5,
+     "url": "https://youtube.com/shorts/cibpxQDQsGM",
+     "publish_at": "2026-12-23T10:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 4",
+     "title": "क्या पानी के बिना दिमाग़ सिकुड़ता है? 😲 #shorts #factsinhindi",
+     "duration": 61.3,
+     "url": "https://youtube.com/shorts/eRWmkA9fzOg",
+     "publish_at": "2026-12-23T15:30:00Z",
+     "status": "live"
+    }
+   ],
+   "made_at": "2026-12-22T21:26:44Z"
+  },
+  {
+   "folder": "2026-12-18_episode_4-things-a-161-km-h-cricket-ball-does-to-your-body",
+   "date": "2026-12-18",
+   "topic": "4 Things a 161 km/h Cricket Ball Does to Your Body You Didn't Know",
+   "videos": [
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Long video",
+     "title": "What Really Happens to Your Body vs a 161 km/h Ball? 😲",
+     "duration": 165.7,
+     "url": "https://www.youtube.com/watch?v=E8hy8Q8rmxc",
+     "publish_at": null,
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 1",
+     "title": "Why Batters Go BLIND at 161 km/h? (3D Animation) #shorts",
+     "duration": 40.0,
+     "url": "https://youtube.com/shorts/UfVVSiS9tro",
+     "publish_at": null,
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 2",
+     "title": "Can You REALLY Pick a Shot Before the Ball? (3D Animation) #shorts",
+     "duration": 41.3,
+     "url": "https://youtube.com/shorts/e4uyiQsPGLo",
+     "publish_at": null,
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 3",
+     "title": "Is the Ball You See REALLY There? (3D Animation) #shorts",
+     "duration": 38.3,
+     "url": "https://youtube.com/shorts/4jkBYCeeaDc",
+     "publish_at": null,
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 4",
+     "title": "What If a 161 km/h Cricket Ball Hits You? (3D Animation) #shorts",
+     "duration": 39.0,
+     "url": "https://youtube.com/shorts/8OUFl-iaOHY",
+     "publish_at": null,
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Long video",
+     "title": "161 km/h गेंद के सामने शरीर के 4 SHOCKING राज़ 🤯 | Cricket Science",
+     "duration": 235.7,
+     "url": "https://www.youtube.com/watch?v=4InKlA-_ze8",
+     "publish_at": null,
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 1",
+     "title": "बल्लेबाज़ जानबूझकर अंधे क्यों होते हैं? 😱 #shorts #factsinhindi",
+     "duration": 59.9,
+     "url": "https://youtube.com/shorts/NngiZ_3NunE",
+     "publish_at": null,
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 2",
+     "title": "शॉट गेंद छूटने से पहले ही तय हो जाता है? 🤯 #shorts #factsinhindi",
+     "duration": 53.6,
+     "url": "https://youtube.com/shorts/jE3jSYERb8w",
+     "publish_at": null,
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 3",
+     "title": "जो गेंद दिखती है, वो वहाँ होती ही नहीं? 😲 #shorts #factsinhindi",
+     "duration": 56.7,
+     "url": "https://youtube.com/shorts/NUfjZcNj_OY",
+     "publish_at": null,
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 4",
+     "title": "160 ग्राम गेंद, 16 किलो बोरी जैसी टक्कर 😱 #shorts #factsinhindi",
+     "duration": 54.9,
+     "url": "https://youtube.com/shorts/a0YZ4Dj3A_Y",
+     "publish_at": null,
+     "status": "live"
+    }
+   ],
+   "made_at": "2026-12-22T20:31:39Z"
+  },
+  {
+   "folder": "2026-12-19_episode_4-wild-things-cold-does-inside-your-body-you-didn-",
+   "date": "2026-12-19",
+   "topic": "What happens INSIDE your body when you get really cold: why you shiver, why cold makes you pee more, why your fingers go numb, and how long a body can last in freezing cold",
+   "videos": [
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Long video",
+     "title": "What Really Happens INSIDE Your Body in Freezing Cold? 🥶",
+     "duration": 165.1,
+     "url": "https://www.youtube.com/watch?v=7z6e2mKwLqU",
+     "publish_at": "2026-12-20T14:00:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 1",
+     "title": "Why Do You Shiver? Your Body's SECRET Heater (3D Animation) #shorts",
+     "duration": 39.1,
+     "url": "https://youtube.com/shorts/ouqZES2js18",
+     "publish_at": "2026-12-20T01:00:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 2",
+     "title": "Why Does Cold Make You Pee SO Fast? (3D Animation) #shorts",
+     "duration": 37.7,
+     "url": "https://youtube.com/shorts/0q_ZLmTx2cc",
+     "publish_at": "2026-12-20T07:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 3",
+     "title": "🥶 Can Cold REALLY Make Your Body Sacrifice Your Fingers? #shorts",
+     "duration": 41.0,
+     "url": "https://youtube.com/shorts/BrecV43AcHs",
+     "publish_at": "2026-12-20T11:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Zappy (English)",
+     "lang": "en",
+     "kind": "Short 4",
+     "title": "What If You Fall Into ICY Water? The 1-10-1 Rule #shorts",
+     "duration": 41.1,
+     "url": "https://youtube.com/shorts/8hFtF211zIk",
+     "publish_at": "2026-12-20T16:00:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Long video",
+     "title": "ठंड में शरीर में होती हैं ये 4 अजीब चीज़ें 🤯 | Cold Body Facts",
+     "duration": 216.1,
+     "url": "https://www.youtube.com/watch?v=hynjdvraHeQ",
+     "publish_at": "2026-12-20T12:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 1",
+     "title": "ठंड में हम कांपते क्यों हैं? 🤯 #shorts #factsinhindi",
+     "duration": 51.0,
+     "url": "https://youtube.com/shorts/-XpIenKHOZM",
+     "publish_at": "2026-12-20T02:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 2",
+     "title": "ठंड में बार-बार टॉयलेट क्यों आता है? #shorts #factsinhindi",
+     "duration": 47.9,
+     "url": "https://youtube.com/shorts/5frnLMXGxYc",
+     "publish_at": "2026-12-20T07:00:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 3",
+     "title": "ठंड में उंगलियाँ सुन्न क्यों होती हैं? 😲 #shorts #factsinhindi",
+     "duration": 51.7,
+     "url": "https://youtube.com/shorts/YkOzGvmUmVA",
+     "publish_at": "2026-12-20T10:30:00Z",
+     "status": "live"
+    },
+    {
+     "channel": "Bakaiti Box (Hindi)",
+     "lang": "hi",
+     "kind": "Short 4",
+     "title": "बर्फीले पानी में कितनी देर ज़िंदा रहेंगे? 😱 #shorts #factsinhindi",
+     "duration": 55.1,
+     "url": "https://youtube.com/shorts/zdjmLmoklDw",
+     "publish_at": "2026-12-20T15:30:00Z",
+     "status": "live"
+    }
+   ],
+   "made_at": "2026-12-22T20:31:39Z"
+  }
+ ]
+}

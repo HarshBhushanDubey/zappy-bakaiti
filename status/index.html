@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Video status · Zappy + Bakaiti Box</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#15181d; --mute:#667085; --line:#e4e7ec; --brand:#2f6fed;
+          --ok:#12a150; --wait:#b7791f; --bad:#d92d20; --live:#e11d48; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1115; --card:#181b21; --ink:#eef0f3; --mute:#98a2b3; --line:#2a2f37; --brand:#6b9bff; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:18px 14px 40px; }
+  h1 { font-size:20px; margin:4px 0 2px; }
+  h2 { font-size:16px; margin:0 0 10px; }
+  .sub { color:var(--mute); font-size:13px; }
+  .card { min-width:0; overflow:hidden; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:14px; }
+  .badge { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:99px; color:#fff; }
+  .b-running { background:var(--brand); } .b-paused { background:var(--wait); } .b-done { background:var(--ok); }
+  .b-stopped { background:var(--bad); } .b-idle { background:var(--mute); }
+  .topic { font-weight:600; margin:10px 0 12px; overflow-wrap:anywhere; }
+  .bar { height:10px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .bar > i { display:block; height:100%; background:var(--brand); border-radius:99px; transition:width .6s; }
+  .nums { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:10px; font-size:14px; }
+  .nums b { font-variant-numeric:tabular-nums; }
+  ol.steps { list-style:none; padding:0; margin:14px 0 0; }
+  ol.steps li { display:flex; align-items:center; gap:10px; padding:6px 0; border-top:1px solid var(--line); font-size:14px; }
+  ol.steps li:first-child { border-top:0; }
+  .dot { width:20px; height:20px; border-radius:50%; flex:none; display:grid; place-items:center; font-size:12px; color:#fff; }
+  .s-done .dot { background:var(--ok); } .s-waiting .dot { background:var(--line); }
+  .s-active .dot { background:var(--brand); animation:pulse 1.2s infinite; }
+  .s-waiting { color:var(--mute); }
+  .steps .t { margin-left:auto; padding-left:8px; color:var(--mute); font-size:12px; white-space:nowrap; }
+  @keyframes pulse { 50% { opacity:.45; } }
+  .warn { background:#fff4e5; color:#8a4b00; border:1px solid #f7c98b; border-radius:10px; padding:10px 12px; margin-top:12px; font-size:14px; }
+  @media (prefers-color-scheme: dark) { .warn { background:#2e2210; color:#f5c583; border-color:#5c4219; } }
+  .ep-head { flex-wrap:wrap; display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .chan { font-size:13px; font-weight:700; color:var(--mute); margin:14px 0 4px; text-transform:uppercase; letter-spacing:.04em; }
+  .vid { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; padding:9px 0; border-top:1px solid var(--line); }
+  .vid .title { font-size:14px; overflow-wrap:anywhere; }
+  .vid .title a { color:inherit; text-decoration:none; } .vid .title a:hover { text-decoration:underline; }
+  .vid .meta { font-size:12px; color:var(--mute); }
+  .chip { align-self:start; font-size:12px; font-weight:700; padding:2px 9px; border-radius:99px; white-space:nowrap; }
+  .c-live { background:#fde2e7; color:var(--live); } .c-scheduled { background:#e3ecff; color:#1d4ed8; }
+  .c-made { background:var(--line); color:var(--mute); } .c-failed { background:#fde3e1; color:var(--bad); }
+  @media (prefers-color-scheme: dark) { .c-live { background:#3b1420; } .c-scheduled { background:#16244a; color:#9db8ff; } .c-failed { background:#3a1512; } }
+  .summary { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .summary span { font-size:12px; color:var(--mute); }
+  footer { color:var(--mute); font-size:12px; margin-top:18px; text-align:center; }
+  .err { color:var(--bad); font-size:13px; margin-top:8px; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Video status</h1>
+  <div class="sub">Zappy (English) + Bakaiti Box (Hindi) · <span id="updated">loading…</span></div>
+  <div id="stale"></div>
+  <section class="card" id="run"></section>
+  <div id="eps"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const D = (iso) => iso ? new Date(iso) : null;
+const fmtTime = (d) => d.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
+function fmtWhen(iso) {
+  const d = D(iso); if (!d) return '';
+  const today = new Date(); const tm = new Date(); tm.setDate(today.getDate() + 1);
+  const same = (a, b) => a.toDateString() === b.toDateString();
+  const day = same(d, today) ? 'today' : same(d, tm) ? 'tomorrow' : d.toLocaleDateString([], { weekday:'short', day:'numeric', month:'short' });
+  return `${day} ${fmtTime(d)}`;
+}
+const mins = (m) => m == null ? '' : m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`;
+const dur = (s) => s == null ? '' : `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+const ago = (iso) => { const m = Math.round((Date.now() - D(iso)) / 60000); return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : `${Math.floor(m / 60)} h ${m % 60} min ago`; };
+
+const LABEL = { running:'Making videos', paused:'Paused (Claude usage limit)', done:'Finished', stopped:'Stopped', idle:'Idle' };
+
+function renderRun(s) {
+  const c = s.current;
+  if (!c) { $('run').innerHTML = '<h2>No runs yet</h2>'; return; }
+  const st = c.state;
+  let html = `<div class="ep-head"><h2>Latest run</h2><span class="badge b-${st}">${LABEL[st] || st}</span></div>`;
+  html += `<div class="topic">${esc(c.theme || 'Picking today’s topic…')}</div>`;
+  html += `<div class="bar"><i style="width:${c.progress}%"></i></div>`;
+  html += '<div class="nums">';
+  html += `<span><b>${c.progress}%</b> done</span>`;
+  html += `<span>Started <b>${fmtWhen(c.start)}</b></span>`;
+  if (st === 'running' || st === 'paused') {
+    html += `<span>Running for <b>${mins(c.elapsed_min)}</b></span>`;
+    if (c.eta) { const left = Math.max(0, Math.round((D(c.eta) - Date.now()) / 60000)); html += `<span>About <b>${mins(left)}</b> left (ready ≈ <b>${fmtTime(D(c.eta))}</b>)</span>`; }
+  } else {
+    html += `<span>Took <b>${mins(c.elapsed_min)}</b></span>`;
+    html += `<span>Uploaded <b>${c.uploads}/10</b></span>`;
+  }
+  html += '</div>';
+  if (st === 'paused' && c.pause) html += `<div class="warn">Claude’s usage limit was reached. The bot is waiting and carries on by itself at <b>${esc(c.pause.until)}</b>.</div>`;
+  if (st === 'stopped') html += `<div class="warn">This run stopped before finishing. Ask Claude “is it done?” to check what happened.</div>`;
+  for (const e of c.errors || []) html += `<div class="err">${esc(e)}</div>`;
+  html += '<ol class="steps">';
+  for (const x of c.stages) {
+    const icon = x.state === 'done' ? '✓' : '';
+    const t = x.state === 'done' ? `${fmtTime(D(x.at))}${x.minutes != null ? ` · ${mins(x.minutes)}` : ''}` : x.state === 'active' ? 'working…' : '';
+    html += `<li class="s-${x.state}"><span class="dot">${icon}</span>${esc(x.label)}<span class="t">${t}</span></li>`;
+  }
+  html += '</ol>';
+  $('run').innerHTML = html;
+}
+
+function chip(v) {
+  if (v.status === 'live') return '<span class="chip c-live">Live</span>';
+  if (v.status === 'scheduled') return '<span class="chip c-scheduled">Scheduled</span>';
+  if (v.status === 'failed') return '<span class="chip c-failed">Upload failed</span>';
+  return '<span class="chip c-made">Not uploaded</span>';
+}
+
+function renderEps(s) {
+  let html = '';
+  for (const e of s.episodes) {
+    const vids = e.videos || [];
+    const up = vids.filter((v) => v.url).length, live = vids.filter((v) => v.status === 'live').length;
+    html += `<section class="card"><div class="ep-head"><h2>${esc(e.date)}</h2><span class="sub">${e.in_progress ? 'being made' : `${up}/${vids.length} uploaded · ${live} live`}</span></div>`;
+    html += `<div class="topic" style="margin:4px 0 0">${esc(e.topic || '')}</div>`;
+    if (e.in_progress) html += '<div class="sub" style="margin-top:8px">Video names and upload times appear here when the videos are finished.</div>';
+    for (const ch of ['Zappy (English)', 'Bakaiti Box (Hindi)']) {
+      const rows = vids.filter((v) => v.channel === ch); if (!rows.length) continue;
+      html += `<div class="chan">${ch}</div>`;
+      for (const v of rows) {
+        const t = v.url ? `<a href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title)}</a>` : esc(v.title);
+        const when = v.publish_at ? ` · ${v.status === 'live' ? 'went live' : 'release'} ${fmtWhen(v.publish_at)}` : '';
+        html += `<div class="vid"><div class="title">${t}</div>${chip(v)}<div class="meta">${v.kind} · ${dur(v.duration)}${when}</div></div>`;
+      }
+    }
+    html += '</section>';
+  }
+  $('eps').innerHTML = html;
+}
+
+async function load() {
+  try {
+    const r = await fetch('status.json?t=' + Date.now(), { cache:'no-store' });
+    const s = await r.json();
+    $('updated').textContent = 'updated ' + ago(s.updated);
+    const c = s.current || {}, staleMin = (Date.now() - D(s.updated)) / 60000;
+    $('stale').innerHTML = (c.state === 'running' || c.state === 'paused') && staleMin > 25
+      ? `<div class="warn">No update from the Mac for ${Math.round(staleMin)} min: it may be off or asleep. Video making continues when it’s back on.</div>` : '';
+    renderRun(s); renderEps(s);
+    $('foot').innerHTML = `${esc(s.schedule)}.<br>A run usually takes about ${mins(s.avg_run_min)}. This page refreshes every minute.`;
+  } catch (e) { $('updated').textContent = 'could not load status (' + e.message + ')'; }
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>
